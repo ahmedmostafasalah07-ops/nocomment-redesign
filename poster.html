@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>No Comment — Website Feature Roadmap</title>
+<style>
+  :root {
+    --burgundy: #3F1016;
+    --burgundy-deep: #2B090E;
+    --burgundy-card: #4B141C;
+    --cream: #FEEFDC;
+    --cream-soft: #F6DFC5;
+    --cream-muted: rgba(254, 239, 220, 0.78);
+    --border-light: rgba(254, 239, 220, 0.18);
+    --border-dark: rgba(63, 16, 22, 0.14);
+    --gold: #D9A773;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1400px;
+    height: 1780px;
+    overflow: hidden;
+    background: var(--burgundy);
+    color: var(--cream);
+    font-family: 'Segoe UI', 'Bahnschrift', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .poster {
+    width: 1400px;
+    height: 1780px;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(217, 167, 115, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 10% 92%, rgba(254, 239, 220, 0.08) 0%, transparent 40%),
+      linear-gradient(165deg, #471219 0%, #3F1016 48%, #2C090E 100%);
+    padding: 52px 58px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  /* Subtle editorial frame */
+  .poster::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(254, 239, 220, 0.16);
+    pointer-events: none;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-col {
+    max-width: 820px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .wordmark {
+    font-family: 'Bodoni MT', 'Didot', 'Georgia', serif;
+    font-size: 62px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 0.96;
+    color: var(--cream);
+    margin-bottom: 14px;
+  }
+
+  .headline {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 16.5px;
+    color: var(--cream-muted);
+    line-height: 1.45;
+  }
+
+  .kpi-stack {
+    display: flex;
+    gap: 14px;
+  }
+
+  .kpi {
+    background: rgba(254, 239, 220, 0.08);
+    border: 1px solid rgba(254, 239, 220, 0.22);
+    border-radius: 14px;
+    padding: 16px 22px;
+    text-align: center;
+    min-width: 134px;
+  }
+
+  .kpi.highlight {
+    background: var(--cream);
+    color: var(--burgundy);
+    border-color: var(--cream);
+  }
+
+  .kpi-num {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 5px;
+    opacity: 0.85;
+  }
+
+  /* Grid of 4 Pillars */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    margin: 26px 0;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card {
+    background: var(--cream);
+    color: var(--burgundy);
+    border-radius: 22px;
+    padding: 30px 30px 26px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 22px 44px rgba(18, 3, 6, 0.34);
+    border: 1px solid rgba(254, 239, 220, 0.5);
+  }
+
+  .card.dark-accent {
+    background: linear-gradient(155deg, #521720 0%, #370C12 100%);
+    color: var(--cream);
+    border: 1px solid rgba(254, 239, 220, 0.26);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .card.dark-accent .card-top {
+    border-bottom-color: var(--border-light);
+  }
+
+  .card-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--burgundy);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card.dark-accent .icon-box {
+    background: var(--cream);
+    color: var(--burgundy);
+  }
+
+  .pillar-num {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 2px;
+  }
+
+  .card-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--burgundy);
+    color: var(--cream);
+    white-space: nowrap;
+  }
+
+  .badge.urgent {
+    background: #8B1E2D;
+    color: #FFF4E8;
+  }
+
+  .card.dark-accent .badge {
+    background: var(--cream);
+    color: var(--burgundy);
+  }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: rgba(63, 16, 22, 0.045);
+    border: 1px solid rgba(63, 16, 22, 0.08);
+  }
+
+  .card.dark-accent .item {
+    background: rgba(254, 239, 220, 0.07);
+    border-color: rgba(254, 239, 220, 0.14);
+  }
+
+  .check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .card.dark-accent .check {
+    background: var(--gold);
+    color: var(--burgundy-deep);
+  }
+
+  .item-body h3 {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+
+  .item-body p {
+    font-size: 13.8px;
+    line-height: 1.42;
+    opacity: 0.82;
+  }
+
+  /* Bottom Impact Strip */
+  .impact-strip {
+    background: rgba(254, 239, 220, 0.09);
+    border: 1px solid rgba(254, 239, 220, 0.2);
+    border-radius: 16px;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .impact-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .monogram {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--burgundy);
+    font-family: 'Bodoni MT', 'Georgia', serif;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -1px;
+  }
+
+  .impact-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--cream);
+    margin-bottom: 3px;
+  }
+
+  .impact-sub {
+    font-size: 13px;
+    color: var(--cream-muted);
+  }
+
+  .tags {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(254, 239, 220, 0.28);
+    color: var(--cream);
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand-col">
+        <div class="eyebrow">
+          <span>nocommenteg.com</span>
+          <span class="eyebrow-dot"></span>
+          <span>Shopify Storefront Audit &amp; Upgrade Plan</span>
+        </div>
+        <div class="wordmark">no comment.</div>
+        <div class="headline">Recommended Features &amp; UX Upgrades</div>
+        <div class="subtitle">Actionable improvements to elevate conversion, fix high-friction UI bugs, and tailor the experience for Egyptian formal-casual shoppers.</div>
+      </div>
+
+      <div class="kpi-stack">
+        <div class="kpi highlight">
+          <div class="kpi-num">04</div>
+          <div class="kpi-label">Critical Fixes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">12</div>
+          <div class="kpi-label">New Features</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">AR/EN</div>
+          <div class="kpi-label">Egypt Ready</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4 PILLARS -->
+    <main class="grid">
+      <!-- PILLAR 1: BUG FIXES -->
+      <section class="card dark-accent">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <div class="pillar-num">Phase 01</div>
+              <div class="card-title">Critical UX &amp; UI Bug Fixes</div>
+            </div>
+          </div>
+          <span class="badge">Priority P0</span>
+        </div>
+
+        <div class="items">
+          <div class="item">
+            <div class="check">1</div>
+            <div class="item-body">
+              <h3>Quick View Contrast Fix</h3>
+              <p>Fix dark-on-dark unreadable variant labels, prices, and borders inside the burgundy "Choose" quick-view modal.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">2</div>
+            <div class="item-body">
+              <h3>Wishlist Drawer Repair &amp; Move to Cart</h3>
+              <p>Remove phantom "Your wishlist is empty" message when populated, standardize LE X,XXX.00 EGP formatting, and add one-click "Move to Cart".</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">3</div>
+            <div class="item-body">
+              <h3>Header &amp; Carousel Polish</h3>
+              <p>Stop "Return &amp; Exchange" from collapsing into "More" on desktop, remove empty nav button, and restore missing "Choose" label on card #1.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">4</div>
+            <div class="item-body">
+              <h3>Auto-Close Drawers on Navigation</h3>
+              <p>Automatically dismiss open Cart and Wishlist slide-overs when shoppers navigate between collections and product pages.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PILLAR 2: CONVERSION & MERCHANDISING -->
+      <section class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div>
+              <div class="pillar-num">Phase 02</div>
+              <div class="card-title">Homepage &amp; Cart Conversion</div>
+            </div>
+          </div>
+          <span class="badge urgent">High Impact</span>
+        </div>
+
+        <div class="items">
+          <div class="item">
+            <div class="check">5</div>
+            <div class="item-body">
+              <h3>Announcement Promo Bar</h3>
+              <p>Highlight the End of Year Bundle (Save LE 300), 3–7 day Egypt delivery SLA, and free shipping threshold right at the top.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">6</div>
+            <div class="item-body">
+              <h3>Above-the-Fold Editorial Hero CTAs</h3>
+              <p>Add an FW 001 headline, brand promise, and "Shop FW 001" / "Explore Sets" buttons directly over the hero image.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">7</div>
+            <div class="item-body">
+              <h3>Category Cards &amp; Size / Color Filters</h3>
+              <p>Add shoppable Tops, Bottoms &amp; Sets cards on the homepage, plus Size (XS–L), Color, and Category filters on collection pages.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">8</div>
+            <div class="item-body">
+              <h3>Free Shipping Progress Bar &amp; Trust Badges</h3>
+              <p>Live free-shipping bar (LE 2,000+), gift/order notes, and Egyptian payment badges (COD, Visa/Mastercard, InstaPay, ValU) in Cart.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PILLAR 3: PRODUCT CONFIDENCE -->
+      <section class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="pillar-num">Phase 03</div>
+              <div class="card-title">Product Confidence &amp; Fit</div>
+            </div>
+          </div>
+          <span class="badge">Conversion</span>
+        </div>
+
+        <div class="items">
+          <div class="item">
+            <div class="check">9</div>
+            <div class="item-body">
+              <h3>Interactive Size &amp; Fit Guide</h3>
+              <p>Clarify flat-lay vs. body measurements, add hip &amp; inseam cm for pants, include model height/size, and add a quick Fit Finder.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">10</div>
+            <div class="item-body">
+              <h3>Standardized Fabric &amp; Care Specs</h3>
+              <p>Add material composition, lining, and washing instructions consistently across every product page and unify size pill layouts.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">11</div>
+            <div class="item-body">
+              <h3>Customer Reviews &amp; Fit Feedback</h3>
+              <p>Display star ratings, verified buyer reviews, and a "Runs Small · True to Size · Runs Large" bar to cut return rates.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">12</div>
+            <div class="item-body">
+              <h3>Smart Cross-Sell &amp; Stock Alerts</h3>
+              <p>Fix "Complete the Look" (suggest a Blazer on Top+Pants bundles instead of extra pants) plus low-stock &amp; back-in-stock alerts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PILLAR 4: EGYPT MARKET & RETENTION -->
+      <section class="card dark-accent">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <div class="pillar-num">Phase 04</div>
+              <div class="card-title">Egypt Localization &amp; Retention</div>
+            </div>
+          </div>
+          <span class="badge">Growth</span>
+        </div>
+
+        <div class="items">
+          <div class="item">
+            <div class="check">13</div>
+            <div class="item-body">
+              <h3>Bilingual Arabic &amp; English Toggle (<bdi>EN</bdi> / <bdi>العربية</bdi>)</h3>
+              <p>Add bilingual storefront support with full RTL layout switching so Egyptian shoppers can browse comfortably in Arabic or English.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">14</div>
+            <div class="item-body">
+              <h3>Floating WhatsApp Concierge</h3>
+              <p>Direct WhatsApp button (+20 155 855 4735) with pre-filled product sizing &amp; order inquiries for instant customer support.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">15</div>
+            <div class="item-body">
+              <h3>Self-Serve Order Tracking &amp; Returns</h3>
+              <p>Add a dedicated Order Tracking page plus interactive Contact and 7-day Return/Exchange forms instead of static text links.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="check">16</div>
+            <div class="item-body">
+              <h3>Newsletter Capture &amp; Lookbook UGC</h3>
+              <p>Offer 10% off first order via email signup, showcase @no.comment.eg styling looks, and introduce VIP early drop rewards.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER STRIP -->
+    <footer class="impact-strip">
+      <div class="impact-left">
+        <div class="monogram">nc.</div>
+        <div>
+          <div class="impact-title">Built for No Comment · Quiet Confidence, Elevated Digital Experience</div>
+          <div class="impact-sub">Preserves signature #3F1016 burgundy &amp; #FEEFDC cream brand DNA while unlocking higher AOV and lower bounce rates.</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Shopify Ready</span>
+        <span class="tag">Mobile First</span>
+        <span class="tag">Egypt E-Commerce</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

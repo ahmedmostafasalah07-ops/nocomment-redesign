@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>no comment. — Updated Storefront Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- DEMO CALLOUT OVERLAY (only shown in ?demo=1 mode) -->
+  <div id="demoCallout" class="demo-callout hidden" aria-hidden="true">
+    <span id="demoCalloutTag" class="demo-tag">NEW FEATURE</span>
+    <span id="demoCalloutText" class="demo-text">Announcement Bar &amp; Editorial Hero CTAs</span>
+  </div>
+  <div id="demoCursor" class="demo-cursor hidden" aria-hidden="true"></div>
+
+  <!-- 1. ANNOUNCEMENT PROMO BAR (NEW) -->
+  <div class="promo-bar" id="promoBar">
+    <div class="promo-inner">
+      <span class="promo-pill" data-i18n="promoBadge">END OF YEAR</span>
+      <span data-i18n="promoText">Bundle &amp; Save LE 300 on Ruched Top X Tailored Pants · Free Egypt Delivery on Orders Over LE 2,000 · 3–7 Business Days</span>
+    </div>
+  </div>
+
+  <!-- 2. STICKY NAVIGATION (FIXED & UPGRADED) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" dir="ltr">no comment.</a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link" data-i18n="navShop">Shop</a>
+        <a href="#categories" class="nav-link" data-i18n="navSets">Collections</a>
+        <button class="nav-link nav-btn" id="openTrackBtn" data-i18n="navTrack">Track Order</button>
+        <button class="nav-link nav-btn" id="openReturnBtn" data-i18n="navReturn">Return &amp; Exchange</button>
+        <a href="#reviews" class="nav-link" data-i18n="navReviews">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Bilingual EN / AR Toggle (NEW) -->
+        <button id="langToggle" class="lang-toggle" title="Switch Language">
+          <span id="langLabel">العربية</span>
+        </button>
+
+        <button id="searchToggle" class="icon-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button id="wishlistBtn" class="icon-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span id="wishlistCount" class="badge-count">1</span>
+        </button>
+
+        <button id="cartBtn" class="icon-btn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span id="cartCount" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Predictive Search Bar -->
+    <div id="searchBar" class="search-bar hidden">
+      <div class="search-bar-inner">
+        <input type="text" id="searchInput" placeholder="Search pinstripe blazer, matching sets, trousers..." />
+        <button id="closeSearch" class="search-close">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. UPGRADED EDITORIAL HERO (NEW HEADLINE + CTAS + TRUST STRIP) -->
+  <section id="top" class="hero">
+    <img src="assets/hero.png" alt="No Comment FW 001 Editorial Campaign" class="hero-img" />
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-i18n="heroEyebrow">FW 001 COLLECTION · CAIRO</div>
+      <h1 class="hero-title" data-i18n="heroTitle">Quiet Confidence.<br />Tailored for Every Room.</h1>
+      <p class="hero-sub" data-i18n="heroSub">Contemporary Egyptian formal-casual silhouettes crafted from refined fibers — effortless from workplace to evening.</p>
+      <div class="hero-ctas">
+        <a href="#catalog" class="btn btn-cream" id="heroShopBtn" data-i18n="heroCta1">Shop FW 001</a>
+        <button class="btn btn-outline" id="heroBundleBtn" data-i18n="heroCta2">Shop End of Year Bundle — LE 1,600</button>
+      </div>
+      <div class="hero-trust">
+        <span data-i18n="trust1">✓ 3–7 Day Delivery Across Egypt</span>
+        <span data-i18n="trust2">✓ 7-Day Easy Exchange</span>
+        <span data-i18n="trust3">✓ COD, Cards &amp; InstaPay</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE CREAM MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span data-i18n="marquee">A contemporary women's fashion brand creating elegant, versatile formal-casual wear with a minimalist style and timeless quality.</span>
+      <span aria-hidden="true">✦</span>
+      <span data-i18n="marquee">A contemporary women's fashion brand creating elegant, versatile formal-casual wear with a minimalist style and timeless quality.</span>
+    </div>
+  </div>
+
+  <!-- 4. SHOP BY CATEGORY CARDS (NEW) -->
+  <section id="categories" class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="catKicker">CURATED SILHOUETTES</div>
+          <h2 class="section-title light" data-i18n="catTitle">Shop by Category</h2>
+        </div>
+        <a href="#catalog" class="text-link light" data-i18n="viewAll">View all 7 pieces &rarr;</a>
+      </div>
+
+      <div class="category-grid">
+        <button class="cat-card" data-filter-cat="sets">
+          <div class="cat-img-wrap">
+            <img src="assets/prod-black-set.png" alt="Matching Sets" />
+            <span class="cat-pill">3 PIECES</span>
+          </div>
+          <div class="cat-info">
+            <h3 data-i18n="catSets">Matching Sets</h3>
+            <p data-i18n="catSetsSub">Split top &amp; trouser sizing · Save up to LE 300</p>
+          </div>
+        </button>
+
+        <button class="cat-card" data-filter-cat="tops">
+          <div class="cat-img-wrap">
+            <img src="assets/prod-blazer.png" alt="Tailored Tops & Blazers" />
+            <span class="cat-pill">2 PIECES</span>
+          </div>
+          <div class="cat-info">
+            <h3 data-i18n="catTops">Blazers &amp; Tops</h3>
+            <p data-i18n="catTopsSub">Structured pinstripes &amp; draped ruched silhouettes</p>
+          </div>
+        </button>
+
+        <button class="cat-card" data-filter-cat="bottoms">
+          <div class="cat-img-wrap">
+            <img src="assets/prod-pinstripe-pants.png" alt="Tailored Bottoms" />
+            <span class="cat-pill">2 PIECES</span>
+          </div>
+          <div class="cat-info">
+            <h3 data-i18n="catBottoms">Tailored Trousers</h3>
+            <p data-i18n="catBottomsSub">High-waisted wide-leg &amp; pleated cuts</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ALL PRODUCTS WITH SMART FILTERS (NEW FILTERS + RATINGS + LOW STOCK) -->
+  <section id="catalog" class="section section-cream">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <div class="kicker dark" data-i18n="prodKicker">FW 001 · FULL CATALOG</div>
+          <h2 class="section-title dark" data-i18n="prodTitle">All Products</h2>
+        </div>
+        <div class="catalog-count" id="catalogCount">Showing 7 pieces</div>
+      </div>
+
+      <!-- Smart Filter Bar (NEW: Category, Size, Color, Sort) -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label" data-i18n="filterCat">Category:</span>
+          <div class="chip-row" id="catChips">
+            <button class="chip active" data-cat="all" data-i18n="fAll">All</button>
+            <button class="chip" data-cat="sets" data-i18n="fSets">Sets</button>
+            <button class="chip" data-cat="tops" data-i18n="fTops">Tops</button>
+            <button class="chip" data-cat="bottoms" data-i18n="fBottoms">Bottoms</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label" data-i18n="filterSize">Size:</span>
+          <div class="chip-row" id="sizeChips">
+            <button class="chip active" data-size="all">All</button>
+            <button class="chip" data-size="XS">XS</button>
+            <button class="chip" data-size="S">S</button>
+            <button class="chip" data-size="M">M</button>
+            <button class="chip" data-size="L">L</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label" data-i18n="filterColor">Color:</span>
+          <div class="swatch-filter-row" id="colorChips">
+            <button class="chip active" data-color="all">All</button>
+            <button class="color-dot-btn" data-color="Black" title="Black"><span style="background:#141414"></span></button>
+            <button class="color-dot-btn" data-color="Gray" title="Gray"><span style="background:#7A7D82"></span></button>
+            <button class="color-dot-btn" data-color="Navy" title="Navy"><span style="background:#162447"></span></button>
+            <button class="color-dot-btn" data-color="Ivory" title="Ivory"><span style="background:#F7F3EA"></span></button>
+          </div>
+        </div>
+
+        <div class="filter-group sort-group">
+          <label class="filter-label" for="sortSelect" data-i18n="filterSort">Sort:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. VERIFIED REVIEWS & FIT FEEDBACK (NEW) -->
+  <section id="reviews" class="section section-dark">
+    <div class="container">
+      <div class="reviews-layout">
+        <div class="reviews-summary">
+          <div class="kicker" data-i18n="revKicker">VERIFIED EGYPTIAN BUYERS</div>
+          <h2 class="section-title light" data-i18n="revTitle">Loved for Tailoring &amp; Fit</h2>
+          <div class="big-rating">
+            <span class="big-score">4.9</span>
+            <div>
+              <div class="stars-gold">★★★★★</div>
+              <div class="rating-meta" data-i18n="revMeta">Based on 124 verified orders across Egypt</div>
+            </div>
+          </div>
+
+          <!-- Fit Consensus Meter -->
+          <div class="fit-meter-card">
+            <div class="fit-meter-title" data-i18n="fitConsensus">Customer Fit Consensus · 92% True to Size</div>
+            <div class="fit-bar">
+              <div class="fit-marker" style="left: 52%"></div>
+            </div>
+            <div class="fit-labels">
+              <span>Runs Small</span>
+              <strong>True to Size</strong>
+              <span>Runs Large</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-cards">
+          <article class="review-card">
+            <div class="review-head">
+              <span class="stars-gold">★★★★★</span>
+              <span class="verified-tag">✓ Verified · New Cairo</span>
+            </div>
+            <h4>"Finally formal wear that feels effortless."</h4>
+            <p>Ordered the Black Full Matching Pinstripe Set with XS blazer and S trousers — split sizing is a lifesaver. Delivered in 3 days with neat packaging.</p>
+            <div class="review-foot"><strong>Salma M.</strong> · Wears Blazer XS / Trousers S</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <span class="stars-gold">★★★★★</span>
+              <span class="verified-tag">✓ Verified · Maadi</span>
+            </div>
+            <h4>"The End of Year Bundle fabric drapes beautifully."</h4>
+            <p>Paired the Ruched Top X Tailored Pants with the pinstripe blazer. True to size and zero wrinkling during a 9-hour office day.</p>
+            <div class="review-foot"><strong>Nourhan H.</strong> · Wears Size M</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <span class="stars-gold">★★★★★</span>
+              <span class="verified-tag">✓ Verified · Alexandria</span>
+            </div>
+            <h4>"Smooth size exchange &amp; crisp tailoring."</h4>
+            <p>Swapped my Gray Pinstripe Set trousers from S to M using the new exchange form — courier handled it seamlessly within 48 hours.</p>
+            <div class="review-foot"><strong>Mariam A.</strong> · Wears Size M</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. COMMUNITY / LOOKBOOK STRIP (NEW) -->
+  <section class="section section-cream lookbook-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker dark">COMMUNITY &amp; STYLING</div>
+          <h2 class="section-title dark">Styled by You · @no.comment.eg</h2>
+        </div>
+        <span class="social-pill">Instagram &amp; TikTok Lookbook</span>
+      </div>
+
+      <div class="lookbook-grid">
+        <div class="look-card" data-open-product="black-set">
+          <img src="assets/prod-black-set.png" alt="Boardroom Pinstripe Look" />
+          <div class="look-overlay">
+            <span>Boardroom to Dinner</span>
+            <strong>Shop Black Pinstripe Set &rarr;</strong>
+          </div>
+        </div>
+        <div class="look-card" data-open-product="bundle">
+          <img src="assets/prod-bundle.png" alt="Ruched Top Bundle Look" />
+          <div class="look-overlay">
+            <span>End of Year Edit</span>
+            <strong>Shop Ruched Top Bundle &rarr;</strong>
+          </div>
+        </div>
+        <div class="look-card" data-open-product="gray-set">
+          <img src="assets/prod-gray-set.png" alt="Gray Tailored Set Look" />
+          <div class="look-overlay">
+            <span>Quiet Luxury Gray</span>
+            <strong>Shop Gray Pinstripe Set &rarr;</strong>
+          </div>
+        </div>
+        <div class="look-card" data-open-product="blazer">
+          <img src="assets/prod-blazer.png" alt="Pinstripe Blazer Layering" />
+          <div class="look-overlay">
+            <span>Signature Layer</span>
+            <strong>Shop Pinstripe Blazer &rarr;</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. UPGRADED FOOTER WITH NEWSLETTER 10% OFF CAPTURE (NEW) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo">no comment.</div>
+        <p data-i18n="footerAbout">Minimalist formal-casual womenswear crafted in Egypt with quiet confidence and timeless silhouettes. El Obour City · Delivering nationwide in 3–7 business days.</p>
+        <div class="payment-row footer-pay">
+          <span class="pay-badge">COD</span>
+          <span class="pay-badge">VISA / MC</span>
+          <span class="pay-badge">InstaPay</span>
+          <span class="pay-badge">ValU</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#catalog">Shop All</a>
+        <button class="footer-link-btn" id="footerTrackBtn">Track Your Order</button>
+        <button class="footer-link-btn" id="footerReturnBtn">Start a Return / Exchange</button>
+        <a href="#reviews">Verified Reviews</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <div class="kicker">JOIN THE LIST · 10% OFF</div>
+        <h4 data-i18n="newsTitle">Get 10% Off Your First Order</h4>
+        <p data-i18n="newsSub">Early access to FW drops, private bundles &amp; Cairo pop-ups.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-cream">Unlock 10%</button>
+        </form>
+        <div id="newsletterMsg" class="newsletter-msg hidden">✓ Welcome! Use code <strong>WELCOME10</strong> at checkout.</div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 No Comment Egypt · nocomment.eg@gmail.com · +20 155 855 4735</span>
+      <span>Instagram @no.comment.eg · TikTok @nocomment.eg</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FIXED HIGH-CONTRAST QUICK VIEW MODAL + SIZE & FIT GUIDE
+       ========================================================= -->
+  <div id="quickViewBackdrop" class="modal-backdrop hidden">
+    <div class="quick-view-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeQuickView" aria-label="Close">&times;</button>
+
+      <div class="qv-media">
+        <img id="qvImg" src="" alt="" />
+        <span id="qvBadge" class="qv-badge hidden"></span>
+      </div>
+
+      <div class="qv-body">
+        <div class="qv-header-row">
+          <div>
+            <div class="qv-rating" id="qvRating">★★★★★ 4.9 (42 reviews)</div>
+            <h3 id="qvTitle" class="qv-title"></h3>
+          </div>
+          <div class="qv-price-wrap">
+            <span id="qvPrice" class="qv-price"></span>
+            <span id="qvCompare" class="qv-compare hidden"></span>
+          </div>
+        </div>
+
+        <div id="qvStock" class="qv-stock">● In stock · Ships from Cairo in 3–7 business days</div>
+
+        <!-- Tabs: Select Options | Size & Fit Guide | Fabric & Care -->
+        <div class="qv-tabs">
+          <button class="qv-tab active" data-qv-tab="options">Select Size</button>
+          <button class="qv-tab" data-qv-tab="sizeguide" id="qvSizeGuideTab">Size &amp; Fit Guide</button>
+          <button class="qv-tab" data-qv-tab="fabric" id="qvFabricTab">Fabric &amp; Care</button>
+        </div>
+
+        <!-- TAB 1: OPTIONS (FIXED HIGH-CONTRAST CREAM ON BURGUNDY!) -->
+        <div id="qvPanelOptions" class="qv-panel">
+          <div id="qvVariantGroups" class="qv-variants"></div>
+
+          <div class="qv-actions">
+            <div class="qty-stepper">
+              <button id="qvQtyMinus">−</button>
+              <span id="qvQtyVal">1</span>
+              <button id="qvQtyPlus">+</button>
+            </div>
+            <button id="qvAddCart" class="btn btn-cream qv-add-btn">Add to Cart</button>
+            <button id="qvWishBtn" class="btn btn-outline-icon" title="Save to Wishlist">♡</button>
+          </div>
+
+          <!-- SMART COMPLETE THE LOOK (FIXED UPSELL LOGIC) -->
+          <div class="qv-upsell">
+            <div class="upsell-label">COMPLETE THE LOOK · SMART PAIRING</div>
+            <div class="upsell-card">
+              <img id="upsellImg" src="" alt="" />
+              <div class="upsell-info">
+                <div id="upsellName" class="upsell-name"></div>
+                <div id="upsellPrice" class="upsell-price"></div>
+              </div>
+              <button id="upsellAddBtn" class="btn-mini-dark">+ Quick Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: INTERACTIVE SIZE & FIT GUIDE (NEW) -->
+        <div id="qvPanelSizeguide" class="qv-panel hidden">
+          <div class="fit-note">
+            <strong>Body Measurements (cm)</strong> · Model is 172 cm (60 kg) wearing Size S · 92% of buyers say <em>True to Size</em>.
+          </div>
+          <table class="size-table">
+            <thead>
+              <tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th><th>Inseam</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>XS</strong></td><td>80–84</td><td>62–66</td><td>88–92</td><td>76</td></tr>
+              <tr><td><strong>S</strong></td><td>85–89</td><td>67–71</td><td>93–97</td><td>77</td></tr>
+              <tr><td><strong>M</strong></td><td>90–95</td><td>72–77</td><td>98–103</td><td>78</td></tr>
+              <tr><td><strong>L</strong></td><td>96–102</td><td>78–84</td><td>104–110</td><td>79</td></tr>
+            </tbody>
+          </table>
+
+          <div class="fit-finder">
+            <div class="fit-finder-head">Quick Fit Finder</div>
+            <div class="fit-inputs">
+              <label>Height (cm)<input type="number" id="ffHeight" value="168" min="145" max="195" /></label>
+              <label>Weight (kg)<input type="number" id="ffWeight" value="62" min="40" max="115" /></label>
+              <button id="ffCalcBtn" class="btn-mini-cream">Find My Size</button>
+            </div>
+            <div id="ffResult" class="ff-result">Recommended size: <strong>Size S</strong> (tailored fit)</div>
+          </div>
+        </div>
+
+        <!-- TAB 3: FABRIC & CARE (STANDARDIZED ACROSS ALL SKUS) -->
+        <div id="qvPanelFabric" class="qv-panel hidden">
+          <ul class="fabric-list" id="qvFabricList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED WISHLIST DRAWER (NO PHANTOM EMPTY TEXT + MOVE TO CART)
+       ========================================================= -->
+  <div id="wishlistBackdrop" class="drawer-backdrop hidden">
+    <aside class="drawer" role="dialog" aria-label="Wishlist">
+      <div class="drawer-head">
+        <h3>Wishlist <span id="drawerWishCount" class="drawer-pill">1</span></h3>
+        <button class="drawer-close" id="closeWishlist">&times;</button>
+      </div>
+      <div id="wishlistItems" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <button id="moveAllWishBtn" class="btn btn-cream full-width">Move All to Cart</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       UPGRADED CART DRAWER (FREE SHIPPING BAR + TRUST BADGES)
+       ========================================================= -->
+  <div id="cartBackdrop" class="drawer-backdrop hidden">
+    <aside class="drawer" role="dialog" aria-label="Shopping Cart">
+      <div class="drawer-head">
+        <h3>Your Cart <span id="drawerCartCount" class="drawer-pill">0</span></h3>
+        <button class="drawer-close" id="closeCart">&times;</button>
+      </div>
+
+      <!-- Free Shipping Progress Bar (NEW) -->
+      <div class="shipping-meter">
+        <div id="shippingMsg" class="shipping-msg">Add LE 2,000.00 more to unlock FREE delivery across Egypt</div>
+        <div class="shipping-track">
+          <div id="shippingFill" class="shipping-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="cartItems" class="drawer-body"></div>
+
+      <div class="drawer-foot">
+        <!-- Promo Code + Gift Note -->
+        <div class="cart-extras">
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Promo code (try WELCOME10)" />
+            <button id="applyPromoBtn" class="btn-mini-cream">Apply</button>
+          </div>
+          <div id="promoApplied" class="promo-applied hidden">✓ WELCOME10 applied (−10%)</div>
+
+          <details class="note-details">
+            <summary>+ Add gift or delivery note</summary>
+            <textarea id="orderNote" rows="2" placeholder="e.g., Call before arrival in Maadi / gift wrap without price tag..."></textarea>
+          </details>
+        </div>
+
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Shipping (Egypt)</span>
+            <span id="cartShipping">LE 85.00 EGP</span>
+          </div>
+          <div class="total-row grand">
+            <span>Estimated Total</span>
+            <strong id="cartTotal">LE 0.00 EGP</strong>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" class="btn btn-cream full-width">Proceed to Checkout</button>
+
+        <!-- Egyptian Payment Trust Badges (NEW) -->
+        <div class="payment-trust">
+          <span class="pay-badge">Cash on Delivery</span>
+          <span class="pay-badge">Visa / MC</span>
+          <span class="pay-badge">InstaPay</span>
+          <span class="pay-badge">ValU</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       SELF-SERVE ORDER TRACKING & RETURN/EXCHANGE MODAL (NEW)
+       ========================================================= -->
+  <div id="portalBackdrop" class="modal-backdrop hidden">
+    <div class="portal-modal" role="dialog" aria-modal="true">
+      <button class="modal-close dark" id="closePortal">&times;</button>
+      <div class="portal-tabs">
+        <button class="portal-tab active" data-portal="track" id="tabTrack">Track Your Order</button>
+        <button class="portal-tab" data-portal="return" id="tabReturn">7-Day Return &amp; Exchange</button>
+      </div>
+
+      <div id="portalTrack" class="portal-panel">
+        <h3>Live Egypt Order Tracker</h3>
+        <p class="portal-sub">Enter your No Comment order number to see real-time courier status.</p>
+        <div class="track-input-row">
+          <input type="text" id="trackCodeInput" value="#NC-2048" placeholder="#NC-XXXX" />
+          <button id="trackSearchBtn" class="btn btn-burgundy">Track</button>
+        </div>
+        <div id="trackResult" class="track-timeline">
+          <div class="t-step done"><span>✓</span><div><strong>Order Confirmed</strong><small>Dec 22 · Ruched Top X Tailored Pants (S/S)</small></div></div>
+          <div class="t-step done"><span>✓</span><div><strong>Quality Checked &amp; Packed</strong><small>Dec 23 · El Obour City Atelier</small></div></div>
+          <div class="t-step active"><span>●</span><div><strong>Out for Delivery — New Cairo</strong><small>Today · Courier will call +20 10•• ••• 412</small></div></div>
+          <div class="t-step"><span>4</span><div><strong>Delivered</strong><small>Estimated today before 6:00 PM</small></div></div>
+        </div>
+      </div>
+
+      <div id="portalReturn" class="portal-panel hidden">
+        <h3>Self-Serve 7-Day Return &amp; Size Exchange</h3>
+        <p class="portal-sub">No need to email back and forth — submit your exchange request in 30 seconds.</p>
+        <form id="returnForm" class="return-form">
+          <input type="text" value="#NC-2048" placeholder="Order Number" required />
+          <select>
+            <option>Exchange for a different size (Free first swap)</option>
+            <option>Exchange for a different color</option>
+            <option>Return for store credit / refund</option>
+          </select>
+          <input type="text" placeholder="Requested new size (e.g. Trousers M)" value="Trousers M" />
+          <button type="submit" class="btn btn-burgundy full-width">Submit Exchange Request</button>
+        </form>
+        <div id="returnSuccess" class="return-success hidden">✓ Request #EX-904 confirmed! Courier pickup scheduled within 48 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP CONCIERGE WIDGET (NEW)
+       ========================================================= -->
+  <div class="wa-widget">
+    <div id="waPopup" class="wa-popup hidden">
+      <div class="wa-popup-head">
+        <div>
+          <strong>no comment. Concierge</strong>
+          <small>Typically replies in 5 mins · +20 155 855 4735</small>
+        </div>
+        <button id="closeWa">&times;</button>
+      </div>
+      <div class="wa-popup-body">
+        <div class="wa-bubble">Ahlan! Need help picking your blazer or trouser size, or checking Cairo delivery?</div>
+        <div class="wa-quick-replies">
+          <button class="wa-chip" data-wa-msg="Hi! Can you help me pick my size for the Pinstripe Set?">Help me pick my size</button>
+          <button class="wa-chip" data-wa-msg="Hi! How fast is delivery to Cairo?">Cairo delivery time?</button>
+          <button class="wa-chip" data-wa-msg="Hi! Is the End of Year Bundle available in Navy?">End of Year Bundle colors</button>
+        </div>
+        <div id="waReply" class="wa-user-reply hidden"></div>
+      </div>
+    </div>
+
+    <button id="waToggle" class="wa-fab" aria-label="WhatsApp Concierge">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.94 9.94 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.35-2.01 1.42-.52.07-1.18.1-1.91-.13-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.05-4.43-5.2-4.63-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.41-.25.69-.15.28.1 1.78.84 2.09.99.3.15.51.23.58.36.08.13.08.74-.17 1.44Z"/></svg>
+      <span data-i18n="waLabel">WhatsApp Styling</span>
+    </button>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
