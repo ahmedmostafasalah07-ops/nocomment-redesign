@@ -15,7 +15,7 @@ const PRODUCTS = [
     colors: [{ name: 'Black', hex: '#141414' }],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Blazer Size', 'Trousers Size'],
-    img: 'assets/prod-black-set.png',
+    img: 'assets/prod-black-set.jpg',
     upsellId: 'ruched-top',
     fabric: [
       'Composition: 68% Viscose, 28% Tailored Polyester, 4% Elastane',
@@ -39,7 +39,7 @@ const PRODUCTS = [
     colors: [{ name: 'Gray', hex: '#7A7D82' }],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Blazer Size', 'Trousers Size'],
-    img: 'assets/prod-gray-set.png',
+    img: 'assets/prod-gray-set.jpg',
     upsellId: 'ruched-top',
     fabric: [
       'Composition: 68% Viscose, 28% Tailored Polyester, 4% Elastane',
@@ -66,7 +66,7 @@ const PRODUCTS = [
     ],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Top Size', 'Pants Size'],
-    img: 'assets/prod-bundle.png',
+    img: 'assets/prod-bundle.jpg',
     upsellId: 'blazer', // FIXED: Smart cross-sell suggests Blazer instead of duplicate pants!
     fabric: [
       'Top: 94% Soft Modal Jersey, 6% Elastane for fluid waist ruching',
@@ -93,7 +93,7 @@ const PRODUCTS = [
     ],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Size'],
-    img: 'assets/prod-blazer.png',
+    img: 'assets/prod-blazer.jpg',
     upsellId: 'pinstripe-pants',
     fabric: [
       'Composition: 68% Viscose, 28% Tailored Polyester, 4% Elastane',
@@ -120,7 +120,7 @@ const PRODUCTS = [
     ],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Size'],
-    img: 'assets/prod-pinstripe-pants.png',
+    img: 'assets/prod-pinstripe-pants.jpg',
     upsellId: 'blazer',
     fabric: [
       'Composition: 68% Viscose, 28% Tailored Polyester, 4% Elastane',
@@ -143,7 +143,7 @@ const PRODUCTS = [
     colors: [{ name: 'Ivory', hex: '#F7F3EA' }],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Size'],
-    img: 'assets/prod-ruched-top.png',
+    img: 'assets/prod-ruched-top.jpg',
     upsellId: 'pleated-pants',
     fabric: [
       'Composition: 94% Premium Modal, 6% Elastane',
@@ -169,7 +169,7 @@ const PRODUCTS = [
     ],
     sizes: ['XS', 'S', 'M', 'L'],
     splitGroups: ['Size'],
-    img: 'assets/prod-pleated-pants.png',
+    img: 'assets/prod-pleated-pants.jpg',
     upsellId: 'ruched-top',
     fabric: [
       'Composition: 72% Tailored Crepe, 24% Viscose, 4% Elastane',
@@ -472,6 +472,11 @@ function openQuickView(id) {
 
   switchQvTab('options');
   document.getElementById('quickViewBackdrop').classList.remove('hidden');
+  lockBodyScroll();
+  const qvEl = document.querySelector('.quick-view-modal');
+  if (qvEl) qvEl.scrollTop = 0;
+  const qvBody = document.querySelector('.qv-body');
+  if (qvBody) qvBody.scrollTop = 0;
 }
 
 function switchQvTab(tab) {
@@ -602,23 +607,47 @@ function renderCart() {
   document.getElementById('cartTotal').textContent = formatEGP(total);
 }
 
+let savedScrollY = 0;
+
+function lockBodyScroll() {
+  if (document.body.classList.contains('overlay-open')) return;
+  savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  document.body.style.top = `-${savedScrollY}px`;
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
+}
+
+function unlockBodyScroll() {
+  if (!document.body.classList.contains('overlay-open')) return;
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
+  document.body.style.top = '';
+  const prevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
+  window.scrollTo(0, savedScrollY);
+  document.documentElement.style.scrollBehavior = prevBehavior;
+}
+
 function closeAllOverlays() {
   document.getElementById('quickViewBackdrop').classList.add('hidden');
   document.getElementById('wishlistBackdrop').classList.add('hidden');
   document.getElementById('cartBackdrop').classList.add('hidden');
   document.getElementById('portalBackdrop').classList.add('hidden');
+  unlockBodyScroll();
 }
 
 function openWishlistDrawer() {
   closeAllOverlays();
   renderWishlist();
   document.getElementById('wishlistBackdrop').classList.remove('hidden');
+  lockBodyScroll();
 }
 
 function openCartDrawer() {
   closeAllOverlays();
   renderCart();
   document.getElementById('cartBackdrop').classList.remove('hidden');
+  lockBodyScroll();
 }
 
 function openPortal(tab) {
@@ -627,6 +656,9 @@ function openPortal(tab) {
   document.getElementById('portalTrack').classList.toggle('hidden', tab !== 'track');
   document.getElementById('portalReturn').classList.toggle('hidden', tab !== 'return');
   document.getElementById('portalBackdrop').classList.remove('hidden');
+  lockBodyScroll();
+  const portalEl = document.querySelector('.portal-modal');
+  if (portalEl) portalEl.scrollTop = 0;
 }
 
 // WIRE UP EVENTS
@@ -704,6 +736,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Quick View controls
   document.getElementById('closeQuickView').addEventListener('click', closeAllOverlays);
+  ['quickViewBackdrop', 'wishlistBackdrop', 'cartBackdrop', 'portalBackdrop'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target.id === id) closeAllOverlays();
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAllOverlays();
+  });
   document.querySelectorAll('.qv-tab').forEach(t => t.addEventListener('click', () => switchQvTab(t.getAttribute('data-qv-tab'))));
   document.getElementById('qvQtyMinus').addEventListener('click', () => {
     state.qvQty = Math.max(1, state.qvQty - 1);
